@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thripthi's Makeup Studio & Beauty Lounge — Padavinangady, Mangaluru</title>
+<meta name="description" content="Thripthi's Makeup Studio & Beauty Lounge, Padavinangady Mangaluru — Hair services, skin care, nail care, bridal & party makeup. Book instantly on WhatsApp.">
+<link rel="icon" href="images/Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dark:#1c0d00;
+    --dark-2:#2b1a08;
+    --dark-3:#3a2510;
+    --gold:#c8963f;
+    --gold-bright:#e7ac33;
+    --gold-pale:#eeddb3;
+    --cream:#faf6ee;
+    --paper:#f1e9d8;
+    --ink:#241407;
+    --ink-soft:#5c4b38;
+    --line:rgba(200,150,63,0.28);
+    --max:1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Karla', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    line-height:1.08;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 30px;}
+  @media(prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+  ::selection{background:var(--gold); color:#1c0d00;}
+
+  .eyebrow{
+    font-size:12px; text-transform:uppercase; letter-spacing:0.3em; color:var(--gold);
+    font-weight:600; display:inline-flex; align-items:center; gap:12px;
+  }
+  .eyebrow::after{content:''; width:34px; height:1px; background:var(--gold);}
+
+  /* ---------- header ---------- */
+  header{position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(28,13,0,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:12px 30px; max-width:var(--max); margin:0 auto; flex-wrap:wrap; row-gap:10px;}
+  .brand{display:flex; align-items:center; gap:13px; flex-shrink:0;}
+  .brand img{width:54px; height:54px; border-radius:50%; object-fit:cover;}
+  .brand-text .name{font-family:'Cormorant Garamond',serif; font-size:24px; color:var(--cream); font-weight:600; white-space:nowrap;}
+  .brand-text .tag{font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold-pale);}
+  nav.links{display:flex; gap:30px; align-items:center;}
+  nav.links a{font-size:13px; letter-spacing:0.04em; color:rgba(250,246,238,0.8); position:relative; padding-bottom:3px;}
+  nav.links a::after{content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--gold-bright); transition:width .25s;}
+  nav.links a:hover{color:var(--cream);} nav.links a:hover::after{width:100%;}
+  .cta-pill{display:inline-flex; align-items:center; gap:9px; background:var(--gold); color:var(--dark); padding:13px 25px; border-radius:2px; font-size:13px; font-weight:600; letter-spacing:0.03em; transition:background .2s;}
+  .cta-pill:hover{background:var(--gold-bright);}
+  .cta-pill svg{width:16px;height:16px;}
+  .burger{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;}
+  .burger span{width:22px; height:1.5px; background:var(--cream);}
+  .mobile-panel{display:none; position:fixed; top:78px; left:0; right:0; bottom:0; z-index:99; background:var(--dark); padding:40px 30px; flex-direction:column; gap:26px;}
+  .mobile-panel.open{display:flex;}
+  .mobile-panel a{font-family:'Cormorant Garamond',serif; font-size:26px; color:var(--cream);}
+  @media(max-width:940px){ nav.links{display:none;} .cta-pill{display:none;} .burger{display:flex;} }
+
+  /* ---------- hero: cinematic centered ---------- */
+  .hero{
+    min-height:100svh; display:flex; align-items:center; justify-content:center; text-align:center;
+    background:
+      linear-gradient(180deg, rgba(28,13,0,0.55) 0%, rgba(28,13,0,0.78) 60%, rgba(28,13,0,0.97) 100%),
+      url('images/bridal7.jpg') center 18% / cover no-repeat;
+    padding:150px 30px 70px;
+  }
+  .hero-inner{max-width:760px;}
+  .hero .eyebrow{justify-content:center; color:var(--gold-pale);}
+  .hero .eyebrow::before{content:''; width:34px; height:1px; background:var(--gold);}
+  .hero .eyebrow::after{display:none;}
+  .hero h1{font-size:clamp(38px,6vw,68px); color:var(--cream); margin:22px 0 20px;}
+  .hero h1 em{font-style:italic; color:var(--gold-bright);}
+  .hero p{font-size:17px; color:rgba(250,246,238,0.78); max-width:520px; margin:0 auto 36px; line-height:1.7;}
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap; justify-content:center; margin-bottom:44px;}
+  .btn-gold{display:inline-flex; align-items:center; gap:10px; background:var(--gold); color:var(--dark); padding:18px 34px; font-size:14.5px; font-weight:600; letter-spacing:0.03em; border:none; cursor:pointer; transition:background .2s, transform .2s;}
+  .btn-gold:hover{background:var(--gold-bright); transform:translateY(-2px);}
+  .btn-gold svg{width:18px;height:18px;}
+  .btn-line{display:inline-flex; align-items:center; gap:9px; border:1.5px solid var(--gold-pale); color:var(--cream); padding:17px 32px; font-size:14.5px; font-weight:500; transition:background .2s;}
+  .btn-line:hover{background:rgba(238,221,179,0.1);}
+  .hero-stats{display:flex; gap:44px; justify-content:center; flex-wrap:wrap;}
+  .hero-stats .stat .num{font-family:'Cormorant Garamond',serif; font-size:32px; color:var(--gold-bright); font-weight:600;}
+  .hero-stats .stat .lbl{font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(250,246,238,0.6); margin-top:2px;}
+
+  section{padding:76px 0; scroll-margin-top:96px;}
+  .section-head{max-width:620px; margin-bottom:44px;}
+  .section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+  .section-head h2{font-size:clamp(30px,3.8vw,44px); margin-top:14px;}
+  .section-head p{margin-top:14px; font-size:15.5px; color:var(--ink-soft); line-height:1.7;}
+  .dark{background:var(--dark); color:var(--cream);}
+  .dark h2,.dark h3,.dark h4{color:var(--cream);}
+  .dark .section-head p{color:rgba(250,246,238,0.68);}
+
+  /* ---------- meet the owner ---------- */
+  .owner-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:56px; align-items:center;}
+  .owner-photos{position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .owner-photos img{border-radius:6px; object-fit:cover; width:100%; height:100%;}
+  .owner-photos .p1{aspect-ratio:0.8;}
+  .owner-photos .p2{aspect-ratio:0.8; margin-top:34px;}
+  .owner-copy h3{font-size:36px; margin-bottom:6px;}
+  .owner-copy .role{font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-bottom:20px; display:block;}
+  .owner-copy p{font-size:15.5px; color:var(--ink-soft); line-height:1.75; margin-bottom:24px; max-width:520px;}
+  .cert-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .cert-card{
+    display:flex; align-items:center; gap:12px; background:var(--paper); border:1px solid var(--line);
+    padding:12px 18px; border-radius:4px; max-width:280px;
+  }
+  .cert-card .cert-thumb{width:44px; height:44px; border-radius:4px; overflow:hidden; flex-shrink:0; border:1px solid var(--line);}
+  .cert-card .cert-thumb img{width:100%; height:100%; object-fit:cover; cursor:pointer;}
+  .cert-card .cert-text .t1{font-size:13px; font-weight:600; color:var(--ink);}
+  .cert-card .cert-text .t2{font-size:11.5px; color:var(--ink-soft);}
+  @media(max-width:860px){
+    .owner-grid{grid-template-columns:1fr;}
+    .owner-photos{max-width:380px; margin:0 auto;}
+  }
+
+  /* ---------- services: minimal numbered rows ---------- */
+  .service-list{border-top:1px solid var(--line);}
+  .service-item{
+    display:grid; grid-template-columns:70px 1fr 110px; align-items:center; gap:24px;
+    padding:30px 0; border-bottom:1px solid var(--line);
+  }
+  .service-item .snum{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:24px; color:var(--gold);}
+  .service-item h3{font-size:26px;}
+  .service-item p{font-size:14px; color:var(--ink-soft); margin-top:4px; max-width:460px;}
+  .service-item .sphoto{width:110px; height:110px; border-radius:8px; overflow:hidden; flex-shrink:0;}
+  .service-item .sphoto img{width:100%; height:100%; object-fit:cover; transition:transform .5s;}
+  .service-item:hover .sphoto img{transform:scale(1.08);}
+  @media(max-width:700px){
+    .service-item{grid-template-columns:44px 1fr 76px;}
+    .service-item .sphoto{width:76px; height:76px;}
+  }
+  @media(max-width:480px){
+    .service-item{grid-template-columns:1fr 64px; grid-template-rows:auto;}
+    .service-item .snum{display:none;}
+    .service-item .sphoto{width:64px; height:64px;}
+  }
+
+  /* ---------- rate list ---------- */
+  .rate-table{width:100%; border-collapse:collapse;}
+  .rate-table tr{border-bottom:1px solid rgba(250,246,238,0.12);}
+  .rate-table td{padding:16px 6px; font-size:15px;}
+  .rate-table td:first-child{color:var(--cream); font-weight:500;}
+  .rate-table td.price{text-align:right; white-space:nowrap;}
+  .rate-table .was{color:rgba(250,246,238,0.4); text-decoration:line-through; font-size:13px; margin-right:10px;}
+  .rate-table .now{color:var(--gold-bright); font-weight:700; font-size:16.5px;}
+  .rate-note{font-size:12px; color:rgba(250,246,238,0.55); margin-top:18px;}
+
+  /* ---------- course ---------- */
+  .course-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;}
+  .course-tagline{font-size:15.5px; color:var(--ink-soft); margin-top:14px; line-height:1.6; max-width:440px;}
+  .starting-soon{
+    display:inline-flex; align-items:center; gap:8px; margin-top:18px;
+    background:var(--dark); color:var(--gold-bright); padding:9px 20px; border-radius:100px;
+    font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+  }
+  .course-tracks{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:26px 0;}
+  .track{
+    background:var(--cream); border:1px solid var(--line); border-radius:6px; padding:16px 18px;
+    font-size:14px; color:var(--ink-soft); line-height:1.4;
+  }
+  .track .tnum{display:block; font-family:'Cormorant Garamond',serif; font-size:19px; font-weight:600; color:var(--ink); margin-bottom:2px;}
+  .course-features{display:flex; flex-wrap:wrap; gap:12px 22px; margin-bottom:28px;}
+  .course-features span{font-size:13.5px; color:var(--ink-soft); font-weight:500;}
+  .course-location{font-size:13.5px; color:var(--ink-soft); margin-top:18px;}
+  .course-media{border-radius:10px; overflow:hidden;}
+  .course-media img{width:100%; height:100%; object-fit:cover;}
+  @media(max-width:860px){
+    .course-grid{grid-template-columns:1fr;}
+    .course-media{max-width:340px; margin:0 auto; order:-1;}
+    .course-tracks{grid-template-columns:1fr;}
+  }
+
+  /* ---------- gallery: horizontal scroll ---------- */
+  .scroll-gallery{
+    display:flex; gap:16px; overflow-x:auto; padding-bottom:20px; scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .scroll-gallery::-webkit-scrollbar{height:6px;}
+  .scroll-gallery::-webkit-scrollbar-thumb{background:var(--gold); border-radius:10px;}
+  .scroll-gallery figure{
+    flex:0 0 auto; width:260px; scroll-snap-align:start; position:relative; overflow:hidden; border-radius:6px; cursor:pointer; margin:0;
+  }
+  .scroll-gallery img{width:100%; height:340px; object-fit:cover; transition:transform .5s;}
+  .scroll-gallery figure:hover img{transform:scale(1.06);}
+  .scroll-gallery figcaption{
+    position:absolute; left:0; right:0; bottom:0; padding:14px 12px 10px;
+    background:linear-gradient(0deg, rgba(28,13,0,0.85), transparent);
+    color:#fff; font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase;
+  }
+  .scroll-hint{font-size:12px; color:var(--ink-soft); margin-top:6px; text-align:right;}
+  .lightbox{position:fixed; inset:0; background:rgba(28,13,0,0.96); z-index:200; display:none; align-items:center; justify-content:center; padding:40px;}
+  .lightbox.open{display:flex;}
+  .lightbox img{max-height:88vh; max-width:88vw; border-radius:6px;}
+  .lightbox .close{position:absolute; top:26px; right:32px; color:#fff; font-size:32px; cursor:pointer; background:none; border:none;}
+  .lightbox .arrow{position:absolute; top:50%; transform:translateY(-50%); background:none; border:none; color:#fff; font-size:34px; cursor:pointer; padding:10px;}
+  .lightbox .prev{left:14px;} .lightbox .next{right:14px;}
+
+  /* ---------- reviews grid ---------- */
+  .reviews-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  .review-card{background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:30px; position:relative;}
+  .review-card .quote-mark{font-family:'Cormorant Garamond',serif; font-size:56px; color:var(--gold); opacity:0.35; line-height:1; margin-bottom:6px;}
+  .review-card p{font-size:14.5px; color:var(--ink-soft); line-height:1.65; margin-bottom:16px;}
+  .review-card .who{font-size:13px; font-weight:700; color:var(--ink);}
+  .review-card .stars{color:var(--gold); font-size:13px; letter-spacing:2px; margin-top:4px; display:block;}
+  @media(max-width:800px){.reviews-grid{grid-template-columns:1fr;}}
+
+  /* ---------- booking ---------- */
+  .booking-box{max-width:640px; margin:0 auto; background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:50px;}
+  .booking-box .wa-num{display:flex; align-items:center; gap:10px; font-family:'Cormorant Garamond',serif; font-size:19px; margin-bottom:26px; justify-content:center;}
+  .field{display:flex; flex-direction:column; gap:6px; margin-bottom:16px;}
+  .field label{font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft);}
+  .field input, .field select, .field textarea{
+    border:none; border-bottom:1px solid var(--line); background:transparent; padding:9px 2px;
+    font-family:'Karla',sans-serif; font-size:15px; color:var(--ink); outline:none; transition:border-color .25s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--gold);}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .submit-wa{
+    margin-top:8px; width:100%; display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    background:var(--gold); color:var(--dark); padding:18px 28px; border-radius:2px; font-size:14.5px; font-weight:600;
+    border:none; cursor:pointer; transition:background .2s;
+  }
+  .submit-wa:hover{background:var(--gold-bright);}
+  .submit-wa svg{width:18px;height:18px;}
+  @media(max-width:700px){.booking-box{padding:34px 24px;} .field-row{grid-template-columns:1fr;}}
+
+  /* ---------- visit ---------- */
+  .visit-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px;}
+  .visit-row{display:flex; gap:16px; align-items:flex-start; margin-bottom:24px;}
+  .visit-row .icon{width:20px; height:20px; color:var(--gold); flex-shrink:0; margin-top:3px;}
+  .visit-row h4{font-size:13px; text-transform:uppercase; letter-spacing:0.08em; font-weight:600; color:var(--ink); font-family:'Karla';}
+  .visit-row p, .visit-row a{font-size:14.5px; color:var(--ink-soft); line-height:1.6;}
+  .visit-row a.link{color:var(--gold); text-decoration:underline; text-underline-offset:3px;}
+  .visit-media img{border-radius:8px; width:100%; height:100%; object-fit:cover;}
+  @media(max-width:860px){.visit-grid{grid-template-columns:1fr;} .visit-media{order:-1; max-height:280px; overflow:hidden; border-radius:8px;}}
+  .fine-note{font-size:11.5px; color:var(--ink-soft); opacity:0.8; margin-top:6px;}
+
+  footer{background:var(--dark); color:rgba(250,246,238,0.6); padding:56px 0 28px;}
+  .footer-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:34px; padding-bottom:34px; border-bottom:1px solid var(--line);}
+  .footer-brand{display:flex; align-items:center; gap:12px;}
+  .footer-brand img{width:44px; height:44px; border-radius:50%;}
+  .footer-brand .name{font-family:'Cormorant Garamond',serif; color:var(--cream); font-size:21px; font-weight:600;}
+  .footer-links{display:flex; gap:44px; flex-wrap:wrap;}
+  .footer-col h5{font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold-pale); margin-bottom:14px;}
+  .footer-col a, .footer-col p{display:block; font-size:13.5px; margin-bottom:9px; color:rgba(250,246,238,0.65);}
+  .footer-bottom{padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:11.5px;}
+
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.show{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="brand">
+      <img src="images/Logo.png" alt="Thripthi's Makeup Studio and Beauty Lounge logo">
+      <div class="brand-text">
+        <div class="name">Thripthi's</div>
+        <div class="tag">Makeup Studio &amp; Beauty Lounge</div>
+      </div>
+    </a>
+    <nav class="links">
+      <a href="#owner">The Artist</a>
+      <a href="#services">Services</a>
+      <a href="#rates">Rates</a>
+      <a href="#course">Course</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="cta-pill" href="https://wa.me/919353859084" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.7 4.607 1.907 6.47L4 29l7.72-1.876A11.94 11.94 0 0 0 16 27c6.627 0 12-5.373 12-12S22.628 3 16.001 3zm0 21.75c-1.95 0-3.766-.55-5.312-1.5l-.38-.226-4.586 1.114 1.146-4.47-.248-.398A9.71 9.71 0 0 1 5.25 15c0-5.937 4.813-10.75 10.75-10.75S26.75 9.064 26.75 15 21.938 24.75 16 24.75zm5.94-8.06c-.326-.163-1.93-.953-2.23-1.062-.3-.11-.518-.163-.735.163-.217.326-.845 1.062-1.036 1.28-.19.217-.38.244-.706.081-.326-.163-1.376-.507-2.62-1.615-.968-.863-1.622-1.929-1.812-2.255-.19-.326-.02-.502.143-.664.146-.146.326-.38.489-.57.163-.19.217-.326.326-.543.109-.217.054-.407-.027-.57-.081-.163-.735-1.77-1.007-2.424-.265-.638-.534-.552-.735-.562l-.626-.011c-.217 0-.57.081-.868.407-.298.326-1.137 1.11-1.137 2.707 0 1.596 1.164 3.138 1.327 3.355.163.217 2.29 3.497 5.548 4.905.776.334 1.38.534 1.852.684.778.247 1.486.212 2.046.129.624-.093 1.93-.788 2.202-1.55.272-.76.272-1.412.19-1.55-.08-.137-.298-.217-.624-.38z"/></svg>
+      WhatsApp
+    </a>
+    <button class="burger" id="burgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#owner">The Artist</a>
+  <a href="#services">Services</a>
+  <a href="#rates">Rates</a>
+  <a href="#course">Course</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#visit">Visit</a>
+  <a href="https://wa.me/919353859084" target="_blank" rel="noopener" style="color:var(--gold-bright)">Chat on WhatsApp →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <span class="eyebrow">Padavinangady · Mangaluru</span>
+    <h1>Beauty crafted <em>with intention.</em></h1>
+    <p>Hair services, skin care, nail care, and bridal &amp; party makeup — Thripthi's Makeup Studio &amp; Beauty Lounge, where every look is personal.</p>
+    <div class="hero-ctas">
+      <a class="btn-gold" href="#book">
+        <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.7 4.607 1.907 6.47L4 29l7.72-1.876A11.94 11.94 0 0 0 16 27c6.627 0 12-5.373 12-12S22.628 3 16.001 3zm0 21.75c-1.95 0-3.766-.55-5.312-1.5l-.38-.226-4.586 1.114 1.146-4.47-.248-.398A9.71 9.71 0 0 1 5.25 15c0-5.937 4.813-10.75 10.75-10.75S26.75 9.064 26.75 15 21.938 24.75 16 24.75zm5.94-8.06c-.326-.163-1.93-.953-2.23-1.062-.3-.11-.518-.163-.735.163-.217.326-.845 1.062-1.036 1.28-.19.217-.38.244-.706.081-.326-.163-1.376-.507-2.62-1.615-.968-.863-1.622-1.929-1.812-2.255-.19-.326-.02-.502.143-.664.146-.146.326-.38.489-.57.163-.19.217-.326.326-.543.109-.217.054-.407-.027-.57-.081-.163-.735-1.77-1.007-2.424-.265-.638-.534-.552-.735-.562l-.626-.011c-.217 0-.57.081-.868.407-.298.326-1.137 1.11-1.137 2.707 0 1.596 1.164 3.138 1.327 3.355.163.217 2.29 3.497 5.548 4.905.776.334 1.38.534 1.852.684.778.247 1.486.212 2.046.129.624-.093 1.93-.788 2.202-1.55.272-.76.272-1.412.19-1.55-.08-.137-.298-.217-.624-.38z"/></svg>
+        Book an appointment
+      </a>
+      <a class="btn-line" href="https://wa.me/919353859084" target="_blank" rel="noopener">WhatsApp us</a>
+      <a class="btn-line" href="#gallery">View our work</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">33</div><div class="lbl">5-star reviews</div></div>
+      <div class="stat"><div class="num">4</div><div class="lbl">Service categories</div></div>
+      <div class="stat"><div class="num">Bondel</div><div class="lbl">Mangaluru</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEET THE OWNER -->
+<section id="owner">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Meet the artist</span>
+      <h2>Thripthi Shetty</h2>
+    </div>
+    <div class="owner-grid reveal">
+      <div class="owner-photos">
+        <img class="p1" src="images/Artist1.jpg" alt="Thripthi Shetty holding a makeup palette">
+        <img class="p2" src="images/Artist2.jpg" alt="Thripthi Shetty with skincare products">
+      </div>
+      <div class="owner-copy">
+        <span class="role">Professional Makeup Artist &amp; Beauty Expert</span>
+        <p>Thripthi Shetty is a professional makeup artist and beauty expert with a passion for enhancing natural beauty and staying current with the latest techniques. She specialises in creating elegant, long-lasting looks for brides and clients on every special occasion.</p>
+        <div class="cert-row">
+          <div class="cert-card">
+            <div class="cert-thumb" onclick="openCert('images/mangala.jpg')"><img src="images/mangala.jpg" alt="Mangala Herbal Beauty Parlour certificate"></div>
+            <div class="cert-text">
+              <div class="t1">Beautician Course</div>
+              <div class="t2">Mangala Herbal Beauty Parlour · 2019–2020</div>
+            </div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-thumb" onclick="openCert('images/zorani.jpg')"><img src="images/zorani.jpg" alt="Zorains Studio Advance Airbrush certificate"></div>
+            <div class="cert-text">
+              <div class="t1">Advance Airbrush</div>
+              <div class="t2">Zorains Studio · 2023</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="background:var(--paper);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What we do</span>
+      <h2>Four crafts, one lounge.</h2>
+      <p>Every service is handled with care, from a quick cleanup to full bridal-day glam.</p>
+    </div>
+    <div class="service-list reveal">
+      <div class="service-item">
+        <span class="snum">01</span>
+        <div>
+          <h3>Hair Services</h3>
+          <p>Cuts, colour, smoothening, straightening, botox, and spa treatments for every hair type.</p>
+        </div>
+        <div class="sphoto"><img src="images/haircare.jpg" alt="Balayage waved hair"></div>
+      </div>
+      <div class="service-item">
+        <span class="snum">02</span>
+        <div>
+          <h3>Skin Care</h3>
+          <p>Cleanups and facials in a calm, relaxing space — a proper reset for your skin.</p>
+        </div>
+        <div class="sphoto"><img src="images/skincare.jpg" alt="Facial treatment being applied"></div>
+      </div>
+      <div class="service-item">
+        <span class="snum">03</span>
+        <div>
+          <h3>Nail Care</h3>
+          <p>Manicures and pedicures finished with precision and care.</p>
+        </div>
+        <div class="sphoto"><img src="images/nailcare.jpg" alt="Manicured nails close-up"></div>
+      </div>
+      <div class="service-item" style="border-bottom:none;">
+        <span class="snum">04</span>
+        <div>
+          <h3>Bridal &amp; Party Makeup</h3>
+          <p>From engagement day to the big event — full bridal looks and party glam, airbrush available.</p>
+        </div>
+        <div class="sphoto"><img src="images/makeup1.jpg" alt="Eyeshadow makeup application"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RATE LIST -->
+<section id="rates" class="dark">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Rate list</span>
+      <h2>Best hair care offer.</h2>
+      <p>Introductory pricing on our most-requested services — prices vary as per hair length where noted.</p>
+    </div>
+    <div class="reveal">
+      <table class="rate-table">
+        <tr><td>Any Haircut</td><td class="price"><span class="was">₹499</span><span class="now">₹249</span></td></tr>
+        <tr><td>L'Oréal Hair Spa</td><td class="price"><span class="was">₹1499</span><span class="now">₹999</span></td></tr>
+        <tr><td>Root Touch Up (with ammonia)</td><td class="price"><span class="was">₹1299</span><span class="now">₹800</span></td></tr>
+        <tr><td>Root Touch Up (without ammonia)</td><td class="price"><span class="was">₹1499</span><span class="now">₹1149</span></td></tr>
+        <tr><td>Smoothening*</td><td class="price"><span class="was">₹3999</span><span class="now">₹2499</span></td></tr>
+        <tr><td>Straightening*</td><td class="price"><span class="was">₹4999</span><span class="now">₹2999</span></td></tr>
+        <tr><td>Hair Botox*</td><td class="price"><span class="was">₹4999</span><span class="now">₹2999</span></td></tr>
+        <tr><td>Global Hair Colour*</td><td class="price"><span class="was">₹3499</span><span class="now">₹1999</span></td></tr>
+        <tr><td>Highlights (7 Streaks)</td><td class="price"><span class="was">₹2500</span><span class="now">₹1799</span></td></tr>
+        <tr><td>Pedicure</td><td class="price"><span class="was">₹850</span><span class="now">₹499</span></td></tr>
+        <tr><td>Cleanup</td><td class="price"><span class="was">₹499</span><span class="now">₹299</span></td></tr>
+      </table>
+      <p class="rate-note">*Prices vary as per hair length. Call or WhatsApp +91 93538 59084 to confirm exact pricing for your hair.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COURSE -->
+<section id="course" style="background:var(--paper);">
+  <div class="wrap">
+    <div class="course-grid reveal">
+      <div class="course-copy">
+        <span class="eyebrow">Learn from our artist</span>
+        <h2>Makeup &amp; Beautician Course</h2>
+        <p class="course-tagline">Turn your passion into a profession. Learn · Enhance · Empower.</p>
+        <span class="starting-soon">Starting Soon</span>
+        <div class="course-tracks">
+          <div class="track"><span class="tnum">Hair</span>Styling &amp; hairdo</div>
+          <div class="track"><span class="tnum">Saree</span>Draping &amp; styling</div>
+          <div class="track"><span class="tnum">Makeup</span>Bridal, party, HD &amp; engagement</div>
+          <div class="track"><span class="tnum">Beautician</span>Skin, facials, waxing, threading &amp; more</div>
+        </div>
+        <div class="course-features">
+          <span>✓ Certificate on completion</span>
+          <span>✓ Practical training</span>
+          <span>✓ Expert mentorship</span>
+          <span>✓ 100% placement support</span>
+        </div>
+        <a class="btn-gold" href="https://wa.me/919353859084?text=Hi!%20I'm%20interested%20in%20the%20Makeup%20%26%20Beautician%20Course.%20Could%20you%20share%20more%20details%3F" target="_blank" rel="noopener" style="margin-top:8px;">
+          <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.7 4.607 1.907 6.47L4 29l7.72-1.876A11.94 11.94 0 0 0 16 27c6.627 0 12-5.373 12-12S22.628 3 16.001 3zm0 21.75c-1.95 0-3.766-.55-5.312-1.5l-.38-.226-4.586 1.114 1.146-4.47-.248-.398A9.71 9.71 0 0 1 5.25 15c0-5.937 4.813-10.75 10.75-10.75S26.75 9.064 26.75 15 21.938 24.75 16 24.75zm5.94-8.06c-.326-.163-1.93-.953-2.23-1.062-.3-.11-.518-.163-.735.163-.217.326-.845 1.062-1.036 1.28-.19.217-.38.244-.706.081-.326-.163-1.376-.507-2.62-1.615-.968-.863-1.622-1.929-1.812-2.255-.19-.326-.02-.502.143-.664.146-.146.326-.38.489-.57.163-.19.217-.326.326-.543.109-.217.054-.407-.027-.57-.081-.163-.735-1.77-1.007-2.424-.265-.638-.534-.552-.735-.562l-.626-.011c-.217 0-.57.081-.868.407-.298.326-1.137 1.11-1.137 2.707 0 1.596 1.164 3.138 1.327 3.355.163.217 2.29 3.497 5.548 4.905.776.334 1.38.534 1.852.684.778.247 1.486.212 2.046.129.624-.093 1.93-.788 2.202-1.55.272-.76.272-1.412.19-1.55-.08-.137-.298-.217-.624-.38z"/></svg>
+          Ask about the course
+        </a>
+        <p class="course-location">📍 Sannidhi Enclave, Padavinangady, Mangalore</p>
+      </div>
+      <div class="course-media">
+        <img src="images/course-promo.jpg" alt="Makeup and Beautician Course poster featuring Thripthi" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Recent work</span>
+      <h2>Bridal &amp; party looks.</h2>
+      <p>A look at recent bridal transformations and studio moments — swipe to browse.</p>
+    </div>
+    <div class="scroll-gallery reveal">
+      <figure onclick="openLightbox(0)"><img src="images/bridal7.jpg" alt="Bridal lehenga makeup with gold jewellery" loading="lazy"><figcaption>Bridal glam</figcaption></figure>
+      <figure onclick="openLightbox(1)"><img src="images/Bridal1.jpg" alt="Bride in peach saree with gold jewellery" loading="lazy"><figcaption>Traditional bridal</figcaption></figure>
+      <figure onclick="openLightbox(2)"><img src="images/bridal2.jpg" alt="Bride in pink saree with emerald jewellery" loading="lazy"><figcaption>Emerald bridal set</figcaption></figure>
+      <figure onclick="openLightbox(3)"><img src="images/bridal3.jpg" alt="Bride in maroon and brown saree" loading="lazy"><figcaption>Reception look</figcaption></figure>
+      <figure onclick="openLightbox(4)"><img src="images/bridal4.jpg" alt="Bride with statement gold choker" loading="lazy"><figcaption>Statement jewellery</figcaption></figure>
+      <figure onclick="openLightbox(5)"><img src="images/bridal5.jpg" alt="Bride in peach saree smiling" loading="lazy"><figcaption>Soft glam bridal</figcaption></figure>
+      <figure onclick="openLightbox(6)"><img src="images/bridal6.jpg" alt="Bride adjusting layered gold jewellery" loading="lazy"><figcaption>Layered gold jewellery</figcaption></figure>
+      <figure onclick="openLightbox(7)"><img src="images/bridal8.jpg" alt="Bride with jasmine hair garland from the back" loading="lazy"><figcaption>Jasmine hairstyle</figcaption></figure>
+      <figure onclick="openLightbox(8)"><img src="images/Occasion.jpg" alt="Bride with jasmine hair garland and studio logo" loading="lazy"><figcaption>Studio signature look</figcaption></figure>
+      <figure onclick="openLightbox(9)"><img src="images/studio.jpg" alt="Salon reception desk with certificates" loading="lazy"><figcaption>Our reception</figcaption></figure>
+      <figure onclick="openLightbox(10)"><img src="images/ws1.jpg" alt="Salon styling stations" loading="lazy"><figcaption>Styling stations</figcaption></figure>
+      <figure onclick="openLightbox(11)"><img src="images/course-promo.jpg" alt="Makeup and Beautician Course poster" loading="lazy"><figcaption>Makeup &amp; Beautician Course</figcaption></figure>
+    </div>
+    <p class="scroll-hint">← swipe to see more →</p>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button class="close" onclick="closeLightbox()">&times;</button>
+  <button class="arrow prev" onclick="navLightbox(-1)">&#8249;</button>
+  <img id="lightboxImg" src="" alt="">
+  <button class="arrow next" onclick="navLightbox(1)">&#8250;</button>
+</div>
+
+<!-- REVIEWS -->
+<section id="reviews" style="background:var(--paper);">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">In their words</span>
+      <h2>33 reviews, five stars.</h2>
+    </div>
+    <div class="reviews-grid reveal">
+      <div class="review-card">
+        <span class="quote-mark">"</span>
+        <p>Absolutely loved the service! She did such a beautiful job and paid attention to every detail. The look turned out even better than I expected. Highly recommend her for anyone looking for amazing beauty services.</p>
+        <span class="who">Shloka A S</span>
+        <span class="stars">★★★★★</span>
+      </div>
+      <div class="review-card">
+        <span class="quote-mark">"</span>
+        <p>I got my hairstyle and makeup done here for my cousin's marriage, along with a few other beauty services, and I absolutely loved the experience! My hairstyle stayed perfect throughout the event, and the makeup looked natural yet beautiful.</p>
+        <span class="who">Anusha Manoj</span>
+        <span class="stars">★★★★★</span>
+      </div>
+      <div class="review-card">
+        <span class="quote-mark">"</span>
+        <p>The makeup and hairstyle done for my engagement day was fabulous — I am really satisfied and very much happy with the look. I got an output more than what I expected. Everyone appreciated the look and loved it.</p>
+        <span class="who">Shobha T</span>
+        <span class="stars">★★★★★</span>
+      </div>
+      <div class="review-card">
+        <span class="quote-mark">"</span>
+        <p>I've never felt more beautiful or like myself, but elevated. She didn't just "do my makeup"; she truly listened to what I wanted and made it happen with such care. I walked out feeling like a million bucks!</p>
+        <span class="who">Amrita Sinchana</span>
+        <span class="stars">★★★★★</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="book" class="dark">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Book in seconds</span>
+      <h2>We'll get it on WhatsApp.</h2>
+    </div>
+    <div class="booking-box reveal">
+      <div class="wa-num">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" style="color:var(--gold)"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.7 4.607 1.907 6.47L4 29l7.72-1.876A11.94 11.94 0 0 0 16 27c6.627 0 12-5.373 12-12S22.628 3 16.001 3zm0 21.75c-1.95 0-3.766-.55-5.312-1.5l-.38-.226-4.586 1.114 1.146-4.47-.248-.398A9.71 9.71 0 0 1 5.25 15c0-5.937 4.813-10.75 10.75-10.75S26.75 9.064 26.75 15 21.938 24.75 16 24.75z"/></svg>
+        +91 93538 59084
+      </div>
+      <form id="bookingForm">
+        <div class="field">
+          <label for="bname">Your name</label>
+          <input type="text" id="bname" required placeholder="e.g. Anjali Rao">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="bphone">Phone number</label>
+            <input type="tel" id="bphone" required placeholder="98xxxxxxxx">
+          </div>
+          <div class="field">
+            <label for="bservice">Service</label>
+            <select id="bservice" required>
+              <option value="" disabled selected>Choose one</option>
+              <option>Hair Services</option>
+              <option>Skin Care</option>
+              <option>Nail Care</option>
+              <option>Bridal / Party Makeup</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="bdate">Preferred date</label>
+            <input type="date" id="bdate" required>
+            <span style="font-size:11px; color:var(--ink-soft); margin-top:2px;">Closed on Sundays</span>
+          </div>
+          <div class="field">
+            <label for="btime">Preferred time</label>
+            <select id="btime" required>
+              <option value="" disabled selected>Choose one</option>
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Evening</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bnotes">Anything we should know? (optional)</label>
+          <textarea id="bnotes" rows="2" placeholder="e.g. bridal trial, occasion"></textarea>
+        </div>
+        <button type="submit" class="submit-wa">
+          <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.7 4.607 1.907 6.47L4 29l7.72-1.876A11.94 11.94 0 0 0 16 27c6.627 0 12-5.373 12-12S22.628 3 16.001 3zm0 21.75c-1.95 0-3.766-.55-5.312-1.5l-.38-.226-4.586 1.114 1.146-4.47-.248-.398A9.71 9.71 0 0 1 5.25 15c0-5.937 4.813-10.75 10.75-10.75S26.75 9.064 26.75 15 21.938 24.75 16 24.75z"/></svg>
+          Send on WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Find us</span>
+      <h2>Padavinangady, Bondel.</h2>
+    </div>
+    <div class="visit-grid reveal">
+      <div>
+        <div class="visit-row">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div>
+            <h4>Address</h4>
+            <p>Padavinangady, Bondel, Mangaluru, Karnataka 575015</p>
+            <a class="link" href="https://maps.app.goo.gl/SoMGpdUBmStoUtur9" target="_blank" rel="noopener">Open in Google Maps →</a>
+          </div>
+        </div>
+        <div class="visit-row">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.4 2.1L8 9.9a16 16 0 006 6l1.4-1.4a2 2 0 012.1-.4c.9.3 1.8.5 2.7.6a2 2 0 011.8 2.2z"/></svg>
+          <div>
+            <h4>Call / WhatsApp</h4>
+            <p>+91 93538 59084</p>
+          </div>
+        </div>
+        <div class="visit-row">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <div>
+            <h4>Hours</h4>
+            <p>9:30 AM – 7:00 PM. Closed Sundays.</p>
+          </div>
+        </div>
+        <div class="visit-row">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h4M15 12h4M5 17h14"/></svg>
+          <div>
+            <h4>Instagram</h4>
+            <a class="link" href="https://www.instagram.com/makeupbythripthishetty" target="_blank" rel="noopener">@makeupbythripthishetty →</a>
+          </div>
+        </div>
+        <p class="fine-note">*33 reviews confirmed at 5 stars.</p>
+      </div>
+      <div class="visit-media">
+        <img src="images/studio.jpg" alt="Thripthi's Makeup Studio reception desk">
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="images/Logo.png" alt="Thripthi's Makeup Studio and Beauty Lounge logo">
+        <div>
+          <div class="name">Thripthi's</div>
+          <div style="font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold-pale);">Padavinangady, Mangaluru</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Studio</h5>
+          <a href="#services">Services</a>
+          <a href="#rates">Rates</a>
+          <a href="#course">Course</a>
+          <a href="#gallery">Gallery</a>
+        </div>
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <a href="https://wa.me/919353859084" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://www.instagram.com/makeupbythripthishetty" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://maps.app.goo.gl/SoMGpdUBmStoUtur9" target="_blank" rel="noopener">Directions</a>
+        </div>
+        <div class="footer-col">
+          <h5>Reach us</h5>
+          <p>+91 93538 59084</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Thripthi's Makeup Studio &amp; Beauty Lounge. All rights reserved.</span>
+      <span>Padavinangady, Mangaluru</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const burger = document.getElementById('burgerBtn');
+  const panel = document.getElementById('mobilePanel');
+  burger.addEventListener('click', () => panel.classList.toggle('open'));
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => panel.classList.remove('open')));
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => io.observe(el));
+
+  const galleryImgs = Array.from(document.querySelectorAll('.scroll-gallery img')).map(img => ({src: img.src, alt: img.alt}));
+  let currentIdx = 0;
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  function openLightbox(i){
+    currentIdx = i;
+    lightboxImg.src = galleryImgs[i].src;
+    lightboxImg.alt = galleryImgs[i].alt;
+    lightbox.classList.add('open');
+  }
+  function openCert(src){
+    lightboxImg.src = src;
+    lightboxImg.alt = 'Certificate';
+    lightbox.classList.add('open');
+  }
+  function closeLightbox(){ lightbox.classList.remove('open'); }
+  function navLightbox(dir){
+    currentIdx = (currentIdx + dir + galleryImgs.length) % galleryImgs.length;
+    lightboxImg.src = galleryImgs[currentIdx].src;
+    lightboxImg.alt = galleryImgs[currentIdx].alt;
+  }
+  lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => {
+    if(!lightbox.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLightbox();
+    if(e.key === 'ArrowLeft') navLightbox(-1);
+    if(e.key === 'ArrowRight') navLightbox(1);
+  });
+
+  const bdateEl = document.getElementById('bdate');
+  const todayStr = new Date().toISOString().split('T')[0];
+  bdateEl.setAttribute('min', todayStr);
+  bdateEl.addEventListener('change', function(){
+    if(!this.value) return;
+    const [y,m,d] = this.value.split('-').map(Number);
+    const picked = new Date(y, m-1, d);
+    if(picked.getDay() === 0){
+      alert("We're closed on Sundays — please choose another day.");
+      this.value = '';
+    }
+  });
+
+  document.getElementById('bookingForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('bname').value.trim();
+    const phone = document.getElementById('bphone').value.trim();
+    const service = document.getElementById('bservice').value;
+    const date = document.getElementById('bdate').value;
+    const time = document.getElementById('btime').value;
+    const notes = document.getElementById('bnotes').value.trim();
+
+    if(date){
+      const [y,m,d] = date.split('-').map(Number);
+      if(new Date(y, m-1, d).getDay() === 0){
+        alert("We're closed on Sundays — please choose another day.");
+        return;
+      }
+    }
+
+    let msg = `Hi Thripthi's Makeup Studio & Beauty Lounge! I'd like to book an appointment.%0A`;
+    msg += `Name: ${name}%0A`;
+    msg += `Phone: ${phone}%0A`;
+    msg += `Service: ${service}%0A`;
+    msg += `Preferred date: ${date}%0A`;
+    msg += `Preferred time: ${time}%0A`;
+    if(notes) msg += `Notes: ${notes}%0A`;
+
+    window.open(`https://wa.me/919353859084?text=${msg}`, '_blank');
+  });
+</script>
+
+</body>
+</html>
